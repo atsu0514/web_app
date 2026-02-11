@@ -1,0 +1,158 @@
+*{
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+main {
+    width: 100%;
+    max-width: 500px;
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+}
+
+#input-section {
+    display: flex; /* 横並びにする */
+    gap: 10px; /* 要素間の隙間 */
+    margin-bottom: 20px;
+}
+
+/* 入力ボックス */
+#new-task {
+    flex-grow: 1; /* 余白を埋めるように伸びる */
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+#new-task:focus {
+    outline: none;
+    border-color: #3498db; /* フォーカス時に青枠にする */
+}
+
+/* 追加ボタン */
+#add-btn {
+    padding: 10px 20px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer; /* カーソルを指の形に */
+    font-weight: bold;
+    transition: background-color 0.3s; /* 色変化をアニメーション */
+}
+
+#add-btn:hover {
+    background-color: #2980b9; /* ホバー時に少し濃くする */
+}
+
+/* === タスクリスト === */
+#list-section h2 {
+    font-size: 1.2rem;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 0.5rem;
+}
+
+#task-list {
+    list-style: none; /* 黒丸（・）を消す */
+    padding: 0;
+}
+
+#task-list li {
+    background: #fff;
+    border-bottom: 1px solid #eee;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between; /* 左右に配置（将来削除ボタンなどを置くため） */
+    align-items: center;
+}
+
+/* リストの最後の線は消す */
+#task-list li:last-child {
+    border-bottom: none;
+}
+
+#task-list li:list-child {
+    border-bottom: none;
+}
+
+.completed span {
+    text-decoration: line-through;
+    color: #888;
+}
+
+#task-count {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#task-list li.fade-out {
+    opacity: 0;
+    transform: translateX(20px);
+}
+
+/* 削除ボタンのスタイル（アイコン化） */
+.btn-delete {
+    background: transparent !important; /* 背景透明 */
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    color: #e74c3c !important; /* 赤色 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+    margin-left: auto; /* 右寄せ */
+}
+
+.btn-delete:hover {
+    background-color: #fee !important; /* ホバー時にうっすら赤背景 */
+    transform: scale(1.1); /* 少し拡大 */
+    border-radius: 50%;
+}
+
+/* 空っぽ状態のメッセージ */
+.empty-state {
+    text-align: center;
+    padding: 40px 0;
+    color: #aaa;
+    animation: slideIn 0.5s ease;
+}
+
+.empty-state .icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 10px;
+}
